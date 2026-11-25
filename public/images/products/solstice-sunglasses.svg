@@ -1,0 +1,12 @@
+<svg width="800" height="640" viewBox="0 0 800 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="640" fill="#FEF3C7"/>
+  <circle cx="660" cy="120" r="180" fill="#D97706" fill-opacity="0.12"/>
+  <circle cx="140" cy="540" r="150" fill="#292524" fill-opacity="0.08"/>
+  <rect x="180" y="130" width="440" height="320" rx="32" fill="white" stroke="#D97706" stroke-opacity="0.22" stroke-width="2"/>
+  <rect x="230" y="180" width="340" height="180" rx="20" fill="#292524"/>
+  <circle cx="400" cy="270" r="58" fill="#D97706" fill-opacity="0.9"/>
+  <circle cx="400" cy="270" r="26" fill="white" fill-opacity="0.92"/>
+  <text x="400" y="404" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700" letter-spacing="3" fill="#D97706">Solstice · ACCESSORIES</text>
+  <text x="400" y="498" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="700" fill="#292524">Solstice Polarized Sunglasses</text>
+  <text x="400" y="534" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="500" fill="#475569">$159</text>
+</svg>
