@@ -6,6 +6,11 @@ It provides **two distinct interfaces** backed by a shared server-side service l
 - **Customer Storefront (`/` and `(account)`)** — Browse products, filter by category/subcategory/brand/price, manage a persistent cart and wishlist, check out with Cash on Delivery (COD), track order status timelines, cancel or request returns, and write verified buyer reviews.
 - **Admin Console (`/admin`)** — Real-time operations dashboard with MongoDB aggregation KPIs and ledger-based revenue analytics, product CRUD with soft-delete protection, controlled order-status workflow management, customer directory, and review moderation.
 
+### Live Deployment & Test Credentials
+- **Live URL:** [https://shopsphere-nextjs-ten.vercel.app/](https://shopsphere-nextjs-ten.vercel.app/)
+- **Admin Login:** `admin@shopsphere.com` / `Admin@1234`
+- **Customer Login:** `customer@shopsphere.com` / `Customer@1234`
+
 ---
 
 ## Table of Contents
@@ -201,9 +206,12 @@ Defined in `.env.example` (secrets must **never** use the `NEXT_PUBLIC_` prefix)
 
 Running `npm run seed` (`tsx scripts/seed.ts`) safely loads `.env.local` / `.env` and performs an idempotent seed:
 - Inserts the **17 catalog products** from `data/product.json` across `electronics`, `fashion`, `home-living`, and `sports-outdoors` (if not already present).
-- Creates two test accounts (`upsert` on email):
-  - **Admin**: `admin@shopsphere.com` / `Admin@1234` (`role: "ADMIN"`)
-  - **Customer**: `customer@shopsphere.com` / `Customer@1234` (`role: "USER"`)
+- Creates two seeded test accounts (`upsert` on email):
+
+  | Role | Email | Password |
+  | :--- | :--- | :--- |
+  | **Admin** | `admin@shopsphere.com` | `Admin@1234` |
+  | **Customer** | `customer@shopsphere.com` | `Customer@1234` |
 - If no orders exist yet, creates:
   - Order `SS-2026-1001` (`DELIVERED` yesterday) + corresponding `SALE` `RevenueEntry` + 5-star verified purchase `Review`.
   - Order `SS-2026-1002` (`PENDING`) ready for testing admin confirmation or user cancellation.
@@ -365,12 +373,14 @@ All route handlers share business logic in `src/lib/services/` and distinguish m
 
 ## Deployment (Vercel + MongoDB Atlas)
 
+- **Production URL:** [https://shopsphere-nextjs-ten.vercel.app/](https://shopsphere-nextjs-ten.vercel.app/)
+
 1. Provision a **MongoDB Atlas** cluster (allow Vercel IP access or `0.0.0.0/0` in Network Access) and copy the connection string.
 2. Push this repository to **GitHub** and import the project in **Vercel**.
 3. Configure Production Environment Variables in Vercel:
    - `MONGODB_URI` — MongoDB Atlas URI
    - `AUTH_SECRET` — Strong random secret (`openssl rand -base64 32`)
-   - `AUTH_URL` — Your deployed production URL (e.g., `https://your-app.vercel.app`)
+   - `AUTH_URL` — Your deployed production URL (`https://shopsphere-nextjs-ten.vercel.app`)
    - `AUTH_GOOGLE_ID` & `AUTH_GOOGLE_SECRET` — *(optional)* Google OAuth credentials with authorized redirect URI `<AUTH_URL>/api/auth/callback/google`
 4. Deploy on Vercel, then run the seed script once against your Atlas `MONGODB_URI` (via `.env.local` or inline env var) to populate the initial catalog and admin account:
    ```bash
